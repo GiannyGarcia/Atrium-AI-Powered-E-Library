@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "ph.edu.ub.atrium.app-debug-45:/font_sora_regular.ttf.flat",
+        "source": "ph.edu.ub.atrium.app-main-47:/font/sora_regular.ttf"
+    },
+    {
+        "merged": "C:\\Users\\giann\\.gradle\\daemon\\8.11.1\\ph.edu.ub.atrium.app-debug-45:\\drawable_ic_launcher.xml.flat",
+        "source": "C:\\Users\\giann\\.gradle\\daemon\\8.11.1\\ph.edu.ub.atrium.app-main-47:\\drawable\\ic_launcher.xml"
+    },
+    {
+        "merged": "ph.edu.ub.atrium.app-debug-45:/font_fraunces_medium_italic.ttf.flat",
+        "source": "ph.edu.ub.atrium.app-main-47:/font/fraunces_medium_italic.ttf"
+    },
+    {
+        "merged": "ph.edu.ub.atrium.app-debug-45:/font_sora_semibold.ttf.flat",
+        "source": "ph.edu.ub.atrium.app-main-47:/font/sora_semibold.ttf"
+    },
+    {
+        "merged": "ph.edu.ub.atrium.app-debug-45:/font_sora_medium.ttf.flat",
+        "source": "ph.edu.ub.atrium.app-main-47:/font/sora_medium.ttf"
+    },
+    {
+        "merged": "ph.edu.ub.atrium.app-debug-45:/font_fraunces_medium.ttf.flat",
+        "source": "ph.edu.ub.atrium.app-main-47:/font/fraunces_medium.ttf"
+    }
+]
