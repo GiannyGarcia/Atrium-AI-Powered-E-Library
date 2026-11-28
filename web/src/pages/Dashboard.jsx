@@ -195,7 +195,7 @@ function Catalog({ session, onChanged }) {
       <h2>The shared shelf.</h2>
       <form className="filters" onSubmit={(event) => { event.preventDefault(); load().catch((err) => setError(err.message)); }}>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Title or author" />
-        <select value={category} onChange={(event) => setCategory(event.target.value)}>
+        <select value={category} onChange={(event) => { const next = event.target.value; setCategory(next); load(query, next).catch((err) => setError(err.message)); }}>
           <option value="">Every category</option>
           {categories.map((item) => <option key={item}>{item}</option>)}
         </select>

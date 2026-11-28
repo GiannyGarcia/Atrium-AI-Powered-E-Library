@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -367,7 +369,7 @@ private fun HomePage(session: Session?, summary: CatalogSummary?, onTab: (Int) -
     }
     Figure("${summary?.bookCount ?: 0}", "of ${summary?.target ?: 200} books")
     Figure("${session?.downloadsRemaining ?: 0}", if (guest) "left this visit" else "left on this account")
-    Figure("Quiet", "assistant, waiting inside", word = true)
+    Figure("Open", "the shelf is ready", word = true)
     Door("01", "Catalog", "Search the shared shelf.") { onTab(1) }
     Door("02", "Library", if (guest) "Guests do not keep books." else "Saved books and favorites.") { onTab(2) }
     Door("03", "Assistant", "It asks before it saves.") { onTab(3) }
@@ -378,9 +380,24 @@ private fun CatalogPage(api: ApiClient, guest: Boolean, onRefresh: () -> Unit) {
     val scope = rememberCoroutineScope()
     val context = LocalView.current.context
     var query by remember { mutableStateOf("") }
+    var category by remember { mutableStateOf("") }
+    var categories by remember { mutableStateOf<List<String>>(emptyList()) }
     var books by remember { mutableStateOf<List<Book>>(emptyList()) }
     var selected by remember { mutableStateOf<Book?>(null) }
     var notice by remember { mutableStateOf("") }
+
+    fun load(nextQuery: String = query, nextCategory: String = category) {
+        scope.launch {
+            try {
+                val found = withContext(Dispatchers.IO) { api.search(nextQuery, nextCategory) }
+                books = found.first
+                if (found.second.isNotEmpty()) categories = found.second
+                selected = null
+            } catch (failure: ApiException) {
+                notice = failure.message ?: "Something went wrong."
+            }
+        }
+    }
 
     fun run(block: suspend () -> Unit) {
         scope.launch {
@@ -392,24 +409,30 @@ private fun CatalogPage(api: ApiClient, guest: Boolean, onRefresh: () -> Unit) {
         }
     }
 
-    LaunchedEffect(Unit) {
-        run {
-            books = withContext(Dispatchers.IO) { api.search("").first }
-        }
-    }
+    LaunchedEffect(Unit) { load() }
 
     Kicker("Catalog")
     Headline("The shared shelf.")
     LineField("Title or author", query, { query = it })
-    PillButton("Search", filled = true, modifier = Modifier.padding(top = 12.dp)) {
-        run {
-            books = withContext(Dispatchers.IO) { api.search(query).first }
-            selected = null
+    Row(
+        Modifier.fillMaxWidth().padding(top = 14.dp).horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Chip("All", category.isEmpty()) {
+            category = ""
+            load(query, "")
+        }
+        categories.forEach { name ->
+            Chip(name, category == name) {
+                category = name
+                load(query, name)
+            }
         }
     }
+    PillButton("Search", filled = true, modifier = Modifier.padding(top = 12.dp)) { load() }
     if (notice.isNotBlank()) Body(notice)
-    if (books.size > 20) Body("Showing the first 20. Search to narrow the shelf.")
-    books.take(20).forEach { book ->
+    Body(if (books.size == 1) "1 book" else "${books.size} books")
+    books.forEach { book ->
         BookRow(book) {
             run {
                 selected = withContext(Dispatchers.IO) { api.book(book.id) }
@@ -524,6 +547,7 @@ private fun AssistantPage(api: ApiClient, plan: AgentPlan?, guest: Boolean) {
         }
         if (confirm) {
             Body("Save this book to your library?")
+            PillButton("Not now", filled = false, modifier = Modifier.padding(top = 8.dp)) { confirm = false }
             PillButton("Yes, save it", filled = true, modifier = Modifier.padding(top = 8.dp)) {
                 scope.launch {
                     try {
@@ -545,6 +569,23 @@ private fun AboutPage() {
     Headline("Why Atrium")
     Body("An atrium is the open hall in the middle of a building, the room the other rooms open into. The name comes from that. Atrium is one library with two doors, the phone and the website, and both doors open into the same accounts and the same shelf.")
     Body("Its purpose is a public reading room. A guest may take 5 books in one visit. A member may take 10 on the account. The assistant stands inside the hall and uses this shelf, and it asks before it saves a book.")
+}
+
+@Composable
+private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        label,
+        fontFamily = Sora,
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+        fontSize = 13.sp,
+        color = if (selected) Cream else Ink,
+        modifier = Modifier
+            .padding(end = 8.dp)
+            .background(if (selected) Cinnabar else Color.Transparent, RoundedCornerShape(999.dp))
+            .border(1.dp, if (selected) Cinnabar else Line, RoundedCornerShape(999.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+    )
 }
 
 @Composable

@@ -31,6 +31,15 @@ def test_search_and_open_a_book(client):
     assert detail.json()["author"]
 
 
+def test_category_filter_keeps_one_kind(client):
+    headers = member(client)
+    found = client.get("/api/books", params={"category": "Poetry"}, headers=headers)
+    assert found.status_code == 200
+    books = found.json()["books"]
+    assert books
+    assert {book["category"] for book in books} == {"Poetry"}
+
+
 def test_guest_download_stops_at_five(client):
     opened = client.post("/api/auth/guest")
     headers = {"Authorization": f"Bearer {opened.json()['token']}"}
