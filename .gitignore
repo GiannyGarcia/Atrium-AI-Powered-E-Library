@@ -1,0 +1,13 @@
+api/atrium.db
+api/__pycache__/
+api/.pytest_cache/
+web/node_modules/
+web/dist/
+scripts/node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.pyc
+.DS_Store

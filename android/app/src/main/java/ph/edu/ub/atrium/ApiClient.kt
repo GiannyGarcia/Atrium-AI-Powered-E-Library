@@ -1,6 +1,7 @@
 package ph.edu.ub.atrium
 
 import android.content.Context
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.OutputStreamWriter
@@ -22,6 +23,14 @@ data class CatalogSummary(val bookCount: Int, val target: Int, val status: Strin
 data class AgentTool(val name: String, val purpose: String)
 
 data class AgentPlan(val rule: String, val tools: List<AgentTool>)
+
+data class Book(
+    val id: Int,
+    val title: String,
+    val author: String,
+    val category: String,
+    val description: String,
+)
 
 class TokenStore(context: Context) {
     private val prefs = context.getSharedPreferences("atrium", Context.MODE_PRIVATE)
@@ -65,6 +74,65 @@ class ApiClient(private val store: TokenStore) {
             target = json.getInt("target"),
             status = json.getString("status"),
         )
+    }
+
+    fun search(query: String, category: String = ""): Pair<List<Book>, List<String>> {
+        val json = get("/api/books?q=${encode(query)}&category=${encode(category)}")
+        return booksFrom(json.getJSONArray("books")) to stringsFrom(json.getJSONArray("categories"))
+    }
+
+    fun book(id: Int): Book = bookFrom(get("/api/books/$id"))
+
+    fun library(): List<Book> = booksFrom(get("/api/library").getJSONArray("books"))
+
+    fun favorites(): List<Book> = booksFrom(get("/api/favorites").getJSONArray("books"))
+
+    fun saveLibrary(id: Int) {
+        post("/api/library", JSONObject().put("book_id", id), auth = true)
+    }
+
+    fun saveFavorite(id: Int) {
+        post("/api/favorites", JSONObject().put("book_id", id), auth = true)
+    }
+
+    fun agentSearch(query: String): List<Book> {
+        val json = post("/api/agent/search", JSONObject().put("query", query), auth = true)
+        return booksFrom(json.getJSONArray("books"))
+    }
+
+    fun agentOpen(id: Int): Book = bookFrom(post("/api/agent/book", JSONObject().put("book_id", id), auth = true))
+
+    fun agentSave(id: Int) {
+        post("/api/agent/save", JSONObject().put("book_id", id).put("confirmed", true), auth = true)
+    }
+
+    fun download(id: Int): ByteArray {
+        val connection = (URL(store.server() + "/api/books/$id/file").openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 8000
+            readTimeout = 8000
+            setRequestProperty("Authorization", "Bearer ${store.token().orEmpty()}")
+        }
+        try {
+            val status = connection.responseCode
+            val stream = if (status in 200..299) connection.inputStream else connection.errorStream
+            val bytes = stream?.readBytes() ?: byteArrayOf()
+            if (status !in 200..299) {
+                val detail = try {
+                    JSONObject(bytes.toString(Charsets.UTF_8)).optString("detail")
+                } catch (_: Exception) {
+                    ""
+                }
+                throw ApiException(detail.ifBlank { "Download failed." })
+            }
+            return bytes
+        } catch (error: ApiException) {
+            throw error
+        } catch (_: Exception) {
+            throw ApiException("Cannot reach the Atrium API. Check the server address and try again.")
+        } finally {
+            connection.disconnect()
+        }
     }
 
     fun plan(): AgentPlan {
@@ -120,6 +188,20 @@ class ApiClient(private val store: TokenStore) {
 }
 
 class ApiException(message: String) : Exception(message)
+
+private fun encode(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
+
+private fun bookFrom(json: JSONObject) = Book(
+    id = json.getInt("id"),
+    title = json.getString("title"),
+    author = json.getString("author"),
+    category = json.optString("category"),
+    description = json.optString("description"),
+)
+
+private fun booksFrom(array: JSONArray) = List(array.length()) { index -> bookFrom(array.getJSONObject(index)) }
+
+private fun stringsFrom(array: JSONArray) = List(array.length()) { index -> array.getString(index) }
 
 private fun sessionFrom(json: JSONObject) = Session(
     kind = json.getString("kind"),

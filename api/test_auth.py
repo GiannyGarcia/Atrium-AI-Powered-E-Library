@@ -84,7 +84,7 @@ def test_guest_session_has_its_own_limit(client):
     summary = client.get("/api/catalog/summary", headers={"Authorization": f"Bearer {token}"})
     assert summary.status_code == 200
     assert summary.json()["target"] == 200
-    assert summary.json()["book_count"] == 0
+    assert summary.json()["book_count"] == 200
 
     plan = client.get("/api/agent/plan", headers={"Authorization": f"Bearer {token}"})
     assert plan.status_code == 200

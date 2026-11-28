@@ -60,6 +60,15 @@ await page.click("button.primary");
 await page.waitForFunction(() => document.body.innerText.includes("Demo Reader"));
 await shot("member.png");
 
+await page.click("a[href='/app/catalog']");
+await page.waitForFunction(() => document.body.innerText.includes("The shared shelf"));
+await page.waitForFunction(() => document.body.innerText.includes("Pride and Prejudice") || document.body.innerText.includes("books"));
+await shot("catalog.png");
+
+await page.click("a[href='/app/assistant']");
+await page.waitForFunction(() => document.body.innerText.includes("The librarian stays in the room"));
+await shot("assistant.png");
+
 await page.click("a[href='/app/account']");
 await page.waitForFunction(() => document.body.innerText.includes("Log out"));
 await page.click("button.primary");

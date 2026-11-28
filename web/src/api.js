@@ -37,3 +37,28 @@ export async function api(path, options = {}) {
   }
   return data;
 }
+
+export async function downloadFile(path, filename) {
+  const headers = {};
+  const token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(path, { headers });
+  const data = response.headers.get("content-type")?.includes("application/json")
+    ? await response.json().catch(() => ({}))
+    : null;
+  if (!response.ok) {
+    const detail = data?.detail;
+    const error = new Error(typeof detail === "string" ? detail : "Download failed.");
+    error.status = response.status;
+    throw error;
+  }
+  const blob = data ? new Blob([JSON.stringify(data)]) : await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

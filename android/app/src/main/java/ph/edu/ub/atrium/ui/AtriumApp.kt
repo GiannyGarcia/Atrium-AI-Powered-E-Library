@@ -53,19 +53,15 @@ import kotlinx.coroutines.withContext
 import ph.edu.ub.atrium.AgentPlan
 import ph.edu.ub.atrium.ApiClient
 import ph.edu.ub.atrium.ApiException
+import ph.edu.ub.atrium.Book
 import ph.edu.ub.atrium.CatalogSummary
 import ph.edu.ub.atrium.Session
 import ph.edu.ub.atrium.TokenStore
+import java.io.File
 
 private enum class Gate { Loading, Login, Register, App }
 
-private val tabs = listOf("Home", "Catalog", "Library", "Assistant", "Account")
-
-private val spines = listOf(
-    0.78f to Color(0xFF1C1712), 1f to Color(0xFFD4532B), 0.86f to Color(0xFF2F4A3C), 0.64f to Color(0xFFC4A574),
-    0.94f to Color(0xFF3C2A24), 0.72f to Color(0xFF8C3B2A), 0.88f to Color(0xFF1C1712), 0.60f to Color(0xFFD4532B),
-    0.96f to Color(0xFF2F4A3C), 0.70f to Color(0xFFA68456), 0.84f to Color(0xFF3C2A24), 0.92f to Color(0xFF1C1712),
-)
+private val tabs = listOf("Home", "Catalog", "Library", "Assistant", "Account", "About")
 
 @Composable
 fun AtriumApp(store: TokenStore) {
@@ -142,11 +138,22 @@ fun AtriumApp(store: TokenStore) {
             },
         )
         Gate.App -> Room(
+            api = api,
             session = session,
             summary = summary,
             plan = plan,
             tab = tab,
             onTab = { tab = it },
+            onRefresh = {
+                scope.launch {
+                    try {
+                        val loaded = withContext(Dispatchers.IO) { api.me() to api.summary() }
+                        session = loaded.first
+                        summary = loaded.second
+                    } catch (_: ApiException) {
+                    }
+                }
+            },
             onLogout = {
                 scope.launch {
                     withContext(Dispatchers.IO) {
@@ -291,11 +298,13 @@ private fun AuthScreen(
 
 @Composable
 private fun Room(
+    api: ApiClient,
     session: Session?,
     summary: CatalogSummary?,
     plan: AgentPlan?,
     tab: Int,
     onTab: (Int) -> Unit,
+    onRefresh: () -> Unit,
     onLogout: () -> Unit,
     onCreateAccount: () -> Unit,
 ) {
@@ -323,7 +332,7 @@ private fun Room(
                         label,
                         fontFamily = Sora,
                         fontWeight = if (tab == index) FontWeight.SemiBold else FontWeight.Medium,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
                         color = if (tab == index) Ink else Muted,
                         modifier = Modifier.drawBehind {
                             if (tab == index) {
@@ -338,10 +347,11 @@ private fun Room(
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp)) {
             when (tab) {
                 0 -> HomePage(session, summary, onTab)
-                1 -> CatalogPage(summary)
-                2 -> LibraryPage(guest, onCreateAccount)
-                3 -> AssistantPage(plan)
-                else -> AccountPage(session, onLogout)
+                1 -> CatalogPage(api, guest, onRefresh)
+                2 -> LibraryPage(api, guest, onCreateAccount)
+                3 -> AssistantPage(api, plan, guest)
+                4 -> AccountPage(session, onLogout)
+                else -> AboutPage()
             }
         }
     }
@@ -358,39 +368,100 @@ private fun HomePage(session: Session?, summary: CatalogSummary?, onTab: (Int) -
     Figure("${summary?.bookCount ?: 0}", "of ${summary?.target ?: 200} books")
     Figure("${session?.downloadsRemaining ?: 0}", if (guest) "left this visit" else "left on this account")
     Figure("Quiet", "assistant, waiting inside", word = true)
-    Door("01", "Catalog", "One shelf for both apps.") { onTab(1) }
-    Door("02", "Library", if (guest) "Guests do not keep books." else "Favorites live here.") { onTab(2) }
+    Door("01", "Catalog", "Search the shared shelf.") { onTab(1) }
+    Door("02", "Library", if (guest) "Guests do not keep books." else "Saved books and favorites.") { onTab(2) }
     Door("03", "Assistant", "It asks before it saves.") { onTab(3) }
 }
 
 @Composable
-private fun CatalogPage(summary: CatalogSummary?) {
-    val count = summary?.bookCount ?: 0
-    val target = summary?.target ?: 200
+private fun CatalogPage(api: ApiClient, guest: Boolean, onRefresh: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val context = LocalView.current.context
+    var query by remember { mutableStateOf("") }
+    var books by remember { mutableStateOf<List<Book>>(emptyList()) }
+    var selected by remember { mutableStateOf<Book?>(null) }
+    var notice by remember { mutableStateOf("") }
+
+    fun run(block: suspend () -> Unit) {
+        scope.launch {
+            try {
+                block()
+            } catch (failure: ApiException) {
+                notice = failure.message ?: "Something went wrong."
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        run {
+            books = withContext(Dispatchers.IO) { api.search("").first }
+        }
+    }
+
     Kicker("Catalog")
-    Headline("The shelf is set for $target.")
-    Body("One shelf. $count of $target public-domain books are on it. Search opens with the collection.")
-    Row(
-        Modifier.padding(top = 28.dp).height(150.dp).drawBehind {
-            drawLine(Ink, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 3f)
-        },
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        spines.forEach { (fraction, color) ->
-            Box(Modifier.padding(end = 5.dp).width(11.dp).height(150.dp * fraction).background(color))
+    Headline("The shared shelf.")
+    LineField("Title or author", query, { query = it })
+    PillButton("Search", filled = true, modifier = Modifier.padding(top = 12.dp)) {
+        run {
+            books = withContext(Dispatchers.IO) { api.search(query).first }
+            selected = null
+        }
+    }
+    if (notice.isNotBlank()) Body(notice)
+    if (books.size > 20) Body("Showing the first 20. Search to narrow the shelf.")
+    books.take(20).forEach { book ->
+        BookRow(book) {
+            run {
+                selected = withContext(Dispatchers.IO) { api.book(book.id) }
+            }
+        }
+    }
+    selected?.let { book ->
+        Headline(book.title)
+        Body("${book.author}. ${book.description}")
+        PillButton("Download", filled = true, modifier = Modifier.padding(top = 8.dp)) {
+            run {
+                val bytes = withContext(Dispatchers.IO) { api.download(book.id) }
+                val safe = book.title.filter { it.isLetterOrDigit() }.ifBlank { "book" }
+                File(context.cacheDir, "$safe.txt").writeBytes(bytes)
+                onRefresh()
+                notice = "Downloaded. The number left has been updated."
+            }
+        }
+        if (!guest) {
+            PillButton("Save", filled = false, modifier = Modifier.padding(top = 8.dp)) {
+                run {
+                    withContext(Dispatchers.IO) { api.saveLibrary(book.id) }
+                    notice = "Saved to your library."
+                }
+            }
+            PillButton("Favorite", filled = false, modifier = Modifier.padding(top = 8.dp)) {
+                run {
+                    withContext(Dispatchers.IO) { api.saveFavorite(book.id) }
+                    notice = "Saved to favorites."
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun LibraryPage(guest: Boolean, onCreateAccount: () -> Unit) {
+private fun LibraryPage(api: ApiClient, guest: Boolean, onCreateAccount: () -> Unit) {
+    var saved by remember { mutableStateOf<List<Book>>(emptyList()) }
+    var favorites by remember { mutableStateOf<List<Book>>(emptyList()) }
+    LaunchedEffect(guest) {
+        if (guest) return@LaunchedEffect
+        try {
+            val loaded = withContext(Dispatchers.IO) { api.library() to api.favorites() }
+            saved = loaded.first
+            favorites = loaded.second
+        } catch (_: ApiException) {
+        }
+    }
     Kicker("My Library")
-    Headline(if (guest) "This visit keeps nothing." else "Nothing saved yet.")
-    Body(
-        if (guest) "Create an account to keep favorites, and to let the assistant save a book after you confirm."
-        else "Books you mark, and books you confirm for the assistant, stay with this account on the website too.",
-    )
     if (guest) {
+        Headline("This visit keeps nothing.")
+        Body("Create an account to keep favorites, and to let the assistant save a book after you confirm.")
         Text(
             "Create an account",
             fontFamily = Sora,
@@ -399,34 +470,92 @@ private fun LibraryPage(guest: Boolean, onCreateAccount: () -> Unit) {
             color = Ink,
             modifier = Modifier.padding(top = 18.dp).clickable(onClick = onCreateAccount),
         )
+    } else {
+        Headline(if (saved.isEmpty()) "Nothing saved yet." else "Saved with this account.")
+        Body("Library")
+        if (saved.isEmpty()) Body("None yet.") else saved.forEach { BookRow(it) {} }
+        Body("Favorites")
+        if (favorites.isEmpty()) Body("None yet.") else favorites.forEach { BookRow(it) {} }
     }
 }
 
 @Composable
-private fun AssistantPage(plan: AgentPlan?) {
+private fun AssistantPage(api: ApiClient, plan: AgentPlan?, guest: Boolean) {
+    val scope = rememberCoroutineScope()
+    var query by remember { mutableStateOf("") }
+    var results by remember { mutableStateOf<List<Book>>(emptyList()) }
+    var opened by remember { mutableStateOf<Book?>(null) }
+    var confirm by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf("") }
+
     Kicker("Assistant")
     Headline("The librarian stays in the room.")
-    Body(plan?.rule ?: "The assistant will search the shelf, then ask before it saves.")
-    plan?.tools?.forEachIndexed { index, tool ->
-        Row(
-            Modifier.fillMaxWidth().padding(top = 4.dp).drawBehind {
-                drawLine(Line, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 2f)
-            }.padding(vertical = 14.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Text(
-                (index + 1).toString().padStart(2, '0'),
-                fontFamily = Fraunces,
-                fontStyle = FontStyle.Italic,
-                fontSize = 26.sp,
-                color = Cinnabar,
-                modifier = Modifier.width(52.dp),
-            )
-            Column {
-                Text(tool.name, fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Ink)
-                Text(tool.purpose, fontFamily = Sora, fontSize = 14.sp, color = Muted, modifier = Modifier.padding(top = 2.dp))
+    Body(plan?.rule ?: "The assistant searches this shelf, then asks before it saves.")
+    LineField("Title or author", query, { query = it })
+    PillButton("Search the shelf", filled = true, modifier = Modifier.padding(top = 12.dp)) {
+        scope.launch {
+            try {
+                results = withContext(Dispatchers.IO) { api.agentSearch(query) }
+                opened = null
+                notice = ""
+            } catch (failure: ApiException) {
+                notice = failure.message ?: "Search failed."
             }
         }
+    }
+    if (notice.isNotBlank()) Body(notice)
+    results.forEach { book ->
+        BookRow(book) {
+            scope.launch {
+                try {
+                    opened = withContext(Dispatchers.IO) { api.agentOpen(book.id) }
+                    confirm = false
+                } catch (failure: ApiException) {
+                    notice = failure.message ?: "Could not open that book."
+                }
+            }
+        }
+    }
+    opened?.let { book ->
+        Headline(book.title)
+        Body("${book.author}. ${book.description}")
+        if (!guest && !confirm) {
+            PillButton("Save to my library", filled = true, modifier = Modifier.padding(top = 8.dp)) { confirm = true }
+        }
+        if (confirm) {
+            Body("Save this book to your library?")
+            PillButton("Yes, save it", filled = true, modifier = Modifier.padding(top = 8.dp)) {
+                scope.launch {
+                    try {
+                        withContext(Dispatchers.IO) { api.agentSave(book.id) }
+                        notice = "Saved to your library."
+                        confirm = false
+                    } catch (failure: ApiException) {
+                        notice = failure.message ?: "Could not save that book."
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AboutPage() {
+    Kicker("About")
+    Headline("Why Atrium")
+    Body("An atrium is the open hall in the middle of a building, the room the other rooms open into. The name comes from that. Atrium is one library with two doors, the phone and the website, and both doors open into the same accounts and the same shelf.")
+    Body("Its purpose is a public reading room. A guest may take 5 books in one visit. A member may take 10 on the account. The assistant stands inside the hall and uses this shelf, and it asks before it saves a book.")
+}
+
+@Composable
+private fun BookRow(book: Book, onClick: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 8.dp).drawBehind {
+            drawLine(Line, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 2f)
+        }.clickable(onClick = onClick).padding(top = 10.dp, bottom = 4.dp),
+    ) {
+        Text(book.title, fontFamily = Fraunces, fontSize = 22.sp, color = Ink)
+        Text("${book.author} · ${book.category}", fontFamily = Sora, fontSize = 13.sp, color = Muted)
     }
 }
 

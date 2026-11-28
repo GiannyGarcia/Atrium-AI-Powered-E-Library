@@ -1,0 +1,1802 @@
+[
+  {
+    "gutenberg_id": 1400,
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "category": "Novel",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/1400",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1232,
+    "title": "The Prince",
+    "author": "Niccolò Machiavelli",
+    "category": "Philosophy",
+    "description": "State, The -- Early works to 1800",
+    "source_url": "https://www.gutenberg.org/ebooks/1232",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 205,
+    "title": "Walden, and On The Duty Of Civil Disobedience",
+    "author": "Henry Thoreau",
+    "category": "History",
+    "description": "Civil disobedience",
+    "source_url": "https://www.gutenberg.org/ebooks/205",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 36,
+    "title": "The war of the worlds",
+    "author": "H. Wells",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/36",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 76,
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "category": "Children",
+    "description": "Humorous stories",
+    "source_url": "https://www.gutenberg.org/ebooks/76",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 6130,
+    "title": "The Iliad",
+    "author": "751? Homer",
+    "category": "Poetry",
+    "description": "Classical literature",
+    "source_url": "https://www.gutenberg.org/ebooks/6130",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 174,
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "category": "Philosophy",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/174",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1661,
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Doyle",
+    "category": "Novel",
+    "description": "Holmes, Sherlock (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/1661",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1260,
+    "title": "Jane Eyre: An Autobiography",
+    "author": "Charlotte Brontë",
+    "category": "History",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/1260",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 2701,
+    "title": "Moby Dick; Or, The Whale",
+    "author": "Herman Melville",
+    "category": "Novel",
+    "description": "Whaling -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/2701",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 345,
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "category": "Novel",
+    "description": "Horror tales",
+    "source_url": "https://www.gutenberg.org/ebooks/345",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 514,
+    "title": "Little Women",
+    "author": "Louisa Alcott",
+    "category": "Novel",
+    "description": "Autobiographical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/514",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 11,
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "category": "Children",
+    "description": "Fantasy fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/11",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1342,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Novel",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/1342",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 98,
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/98",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 74,
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "author": "Mark Twain",
+    "category": "Children",
+    "description": "Humorous stories",
+    "source_url": "https://www.gutenberg.org/ebooks/74",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 120,
+    "title": "Treasure Island",
+    "author": "Robert Stevenson",
+    "category": "Novel",
+    "description": "Sea stories",
+    "source_url": "https://www.gutenberg.org/ebooks/120",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 2600,
+    "title": "War and Peace",
+    "author": "Leo Tolstoy",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/2600",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1184,
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/1184",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 84,
+    "title": "Frankenstein; or, The modern Prometheus",
+    "author": "Mary Shelley",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/84",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 1,
+    "title": "The Declaration of Independence of the United States of America",
+    "author": "Thomas Jefferson",
+    "category": "History",
+    "description": "United States -- History -- Revolution, 1775-1783 -- Sources",
+    "source_url": "https://www.gutenberg.org/ebooks/1",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 2,
+    "title": "The United States Bill of Rights\r\nThe Ten Original Amendments to the Constitution of the United States",
+    "author": "United States",
+    "category": "Novel",
+    "description": "Civil rights -- United States -- Sources",
+    "source_url": "https://www.gutenberg.org/ebooks/2",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 3,
+    "title": "John F. Kennedy's Inaugural Address",
+    "author": "John Kennedy",
+    "category": "Novel",
+    "description": "United States -- Foreign relations -- 1961-1963",
+    "source_url": "https://www.gutenberg.org/ebooks/3",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 4,
+    "title": "Lincoln's Gettysburg Address\r\nGiven November 19, 1863 on the battlefield near Gettysburg, Pennsylvania, USA",
+    "author": "Abraham Lincoln",
+    "category": "Novel",
+    "description": "Consecration of cemeteries -- Pennsylvania -- Gettysburg",
+    "source_url": "https://www.gutenberg.org/ebooks/4",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 5,
+    "title": "The United States Constitution",
+    "author": "United States",
+    "category": "Novel",
+    "description": "United States -- Politics and government -- 1783-1789 -- Sources",
+    "source_url": "https://www.gutenberg.org/ebooks/5",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 6,
+    "title": "Give Me Liberty or Give Me Death",
+    "author": "Patrick Henry",
+    "category": "Novel",
+    "description": "Speeches, addresses, etc., American",
+    "source_url": "https://www.gutenberg.org/ebooks/6",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 8,
+    "title": "Abraham Lincoln's Second Inaugural Address",
+    "author": "Abraham Lincoln",
+    "category": "Novel",
+    "description": "United States -- Politics and government -- 1861-1865",
+    "source_url": "https://www.gutenberg.org/ebooks/8",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 9,
+    "title": "Abraham Lincoln's First Inaugural Address",
+    "author": "Abraham Lincoln",
+    "category": "Novel",
+    "description": "United States -- Politics and government -- 1861-1865",
+    "source_url": "https://www.gutenberg.org/ebooks/9",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 12,
+    "title": "Through the Looking-Glass",
+    "author": "Lewis Carroll",
+    "category": "Children",
+    "description": "Fantasy fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/12",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 13,
+    "title": "The Hunting of the Snark: An Agony in Eight Fits",
+    "author": "Lewis Carroll",
+    "category": "Novel",
+    "description": "Nonsense verses, English",
+    "source_url": "https://www.gutenberg.org/ebooks/13",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 14,
+    "title": "The 1990 CIA World Factbook",
+    "author": "United States. Central Intelligence Agency",
+    "category": "Science",
+    "description": "World politics -- Handbooks, manuals, etc.",
+    "source_url": "https://www.gutenberg.org/ebooks/14",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 15,
+    "title": "Moby-Dick; or, The Whale",
+    "author": "Herman Melville",
+    "category": "Novel",
+    "description": "Whaling -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/15",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 16,
+    "title": "Peter Pan",
+    "author": "J. Barrie",
+    "category": "Novel",
+    "description": "Fantasy literature",
+    "source_url": "https://www.gutenberg.org/ebooks/16",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 17,
+    "title": "The Book of Mormon",
+    "author": "Joseph Smith",
+    "category": "Novel",
+    "description": "Church of Jesus Christ of Latter-day Saints -- Sacred books",
+    "source_url": "https://www.gutenberg.org/ebooks/17",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 18,
+    "title": "The Federalist Papers",
+    "author": "Alexander Hamilton",
+    "category": "History",
+    "description": "Constitutional history -- United States -- Sources",
+    "source_url": "https://www.gutenberg.org/ebooks/18",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 19,
+    "title": "The Song of Hiawatha",
+    "author": "Henry Longfellow",
+    "category": "Poetry",
+    "description": "Indians of North America -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/19",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 20,
+    "title": "Paradise Lost",
+    "author": "John Milton",
+    "category": "Poetry",
+    "description": "Fall of man -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/20",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 21,
+    "title": "Three hundred Aesop’s fables\r\nTranslated by George Fyler Townsend",
+    "author": "621? Aesop",
+    "category": "Novel",
+    "description": "Fables, Greek -- Translations into English",
+    "source_url": "https://www.gutenberg.org/ebooks/21",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 22,
+    "title": "Roget's Thesaurus",
+    "author": "Peter Roget",
+    "category": "Novel",
+    "description": "English language -- Synonyms and antonyms",
+    "source_url": "https://www.gutenberg.org/ebooks/22",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 23,
+    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+    "author": "Frederick Douglass",
+    "category": "History",
+    "description": "Douglass, Frederick, 1818-1895",
+    "source_url": "https://www.gutenberg.org/ebooks/23",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 24,
+    "title": "O Pioneers!",
+    "author": "Willa Cather",
+    "category": "Novel",
+    "description": "Nebraska -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/24",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 25,
+    "title": "The 1991 CIA World Factbook",
+    "author": "United States. Central Intelligence Agency",
+    "category": "Science",
+    "description": "World politics -- Handbooks, manuals, etc.",
+    "source_url": "https://www.gutenberg.org/ebooks/25",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 27,
+    "title": "Far from the Madding Crowd",
+    "author": "Thomas Hardy",
+    "category": "Novel",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/27",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 28,
+    "title": "The Fables of Aesop\r\nSelected, Told Anew, and Their History Traced",
+    "author": "621? Aesop",
+    "category": "History",
+    "description": "Aesop's fables -- Adaptations",
+    "source_url": "https://www.gutenberg.org/ebooks/28",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 29,
+    "title": "The 1990 United States Census [incomplete]",
+    "author": "United States. Bureau of the Census",
+    "category": "Novel",
+    "description": "United States -- Population -- Statistics",
+    "source_url": "https://www.gutenberg.org/ebooks/29",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 31,
+    "title": "Plays of Sophocles: Oedipus the King; Oedipus at Colonus; Antigone",
+    "author": "496? Sophocles",
+    "category": "Drama",
+    "description": "Tragedies (Drama)",
+    "source_url": "https://www.gutenberg.org/ebooks/31",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 32,
+    "title": "Herland",
+    "author": "Charlotte Gilman",
+    "category": "Novel",
+    "description": "Utopias -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/32",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 33,
+    "title": "The Scarlet Letter",
+    "author": "Nathaniel Hawthorne",
+    "category": "Children",
+    "description": "Adultery -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/33",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 34,
+    "title": "Zen and the Art of the Internet",
+    "author": "Brendan Kehoe",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/34",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 35,
+    "title": "The Time Machine",
+    "author": "H. Wells",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/35",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 37,
+    "title": "The 1990 United States Census",
+    "author": "United States. Bureau of the Census",
+    "category": "Novel",
+    "description": "United States -- Population -- Statistics",
+    "source_url": "https://www.gutenberg.org/ebooks/37",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 38,
+    "title": "The Jargon File, Version 2.9.10, 01 Jul 1992",
+    "author": "Eric Raymond",
+    "category": "Novel",
+    "description": "Electronic data processing -- Terminology -- Humor",
+    "source_url": "https://www.gutenberg.org/ebooks/38",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 39,
+    "title": "Hitchhiker's Guide to the Internet",
+    "author": "Ed Krol",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/39",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 40,
+    "title": "NorthWestNet User Services Internet Resource Guide (NUSIRG)",
+    "author": "Jonathan Kochmer",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/40",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 41,
+    "title": "The Legend of Sleepy Hollow",
+    "author": "Washington Irving",
+    "category": "History",
+    "description": "Ghosts -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/41",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 42,
+    "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+    "author": "Robert Stevenson",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/42",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 44,
+    "title": "The Song of the Lark",
+    "author": "Willa Cather",
+    "category": "Children",
+    "description": "Musical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/44",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 45,
+    "title": "Anne of Green Gables",
+    "author": "L. Montgomery",
+    "category": "History",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/45",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 46,
+    "title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+    "author": "Charles Dickens",
+    "category": "Children",
+    "description": "Christmas stories",
+    "source_url": "https://www.gutenberg.org/ebooks/46",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 47,
+    "title": "Anne of Avonlea",
+    "author": "L. Montgomery",
+    "category": "History",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/47",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 48,
+    "title": "The 1992 CIA World Factbook",
+    "author": "United States. Central Intelligence Agency",
+    "category": "Science",
+    "description": "World politics -- Handbooks, manuals, etc.",
+    "source_url": "https://www.gutenberg.org/ebooks/48",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 49,
+    "title": "Surfing the Internet: An Introduction\r\nVersion 2.0.2",
+    "author": "Jean Polly",
+    "category": "Novel",
+    "description": "Internet addresses -- Directories",
+    "source_url": "https://www.gutenberg.org/ebooks/49",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 51,
+    "title": "Anne of the Island",
+    "author": "L. Montgomery",
+    "category": "History",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/51",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 53,
+    "title": "Workshop on Electronic Texts: Proceedings, 9-10 June 1992",
+    "author": "Library of Congress",
+    "category": "Science",
+    "description": "Text processing (Computer science) -- Congresses",
+    "source_url": "https://www.gutenberg.org/ebooks/53",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 54,
+    "title": "The Marvelous Land of Oz",
+    "author": "L. Baum",
+    "category": "Children",
+    "description": "Oz (Imaginary place) -- Juvenile fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/54",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 55,
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Baum",
+    "category": "Children",
+    "description": "Oz (Imaginary place) -- Juvenile fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/55",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 56,
+    "title": "NREN for All: Insurmountable Opportunity",
+    "author": "Jean Polly",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/56",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 57,
+    "title": "Aladdin and the Magic Lamp",
+    "author": "Unknown",
+    "category": "Children",
+    "description": "Fairy tales",
+    "source_url": "https://www.gutenberg.org/ebooks/57",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 58,
+    "title": "Paradise Regained",
+    "author": "John Milton",
+    "category": "Poetry",
+    "description": "English poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/58",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 59,
+    "title": "Discourse on the Method of Rightly Conducting One's Reason and of Seeking Truth in the Sciences",
+    "author": "René Descartes",
+    "category": "Science",
+    "description": "Science -- Methodology",
+    "source_url": "https://www.gutenberg.org/ebooks/59",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 60,
+    "title": "The Scarlet Pimpernel",
+    "author": "Emmuska Orczy",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/60",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 61,
+    "title": "The Communist Manifesto",
+    "author": "Karl Marx",
+    "category": "Novel",
+    "description": "Socialism",
+    "source_url": "https://www.gutenberg.org/ebooks/61",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 62,
+    "title": "A princess of Mars",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/62",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 63,
+    "title": "The Number \"e\"",
+    "author": "Unknown",
+    "category": "Novel",
+    "description": "Mathematics",
+    "source_url": "https://www.gutenberg.org/ebooks/63",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 64,
+    "title": "The gods of Mars",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/64",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 66,
+    "title": "The Dawn of Amateur Radio in the U.K. and Greece: A Personal View",
+    "author": "Norman Joly",
+    "category": "Novel",
+    "description": "Radio broadcasting",
+    "source_url": "https://www.gutenberg.org/ebooks/66",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 67,
+    "title": "The Black Experience in America",
+    "author": "Norman Coombs",
+    "category": "History",
+    "description": "African Americans -- History",
+    "source_url": "https://www.gutenberg.org/ebooks/67",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 68,
+    "title": "The warlord of Mars",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/68",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 69,
+    "title": "The 32nd Mersenne Prime\nPredicted by Mersenne",
+    "author": "David Slowinski",
+    "category": "Novel",
+    "description": "Numbers, Prime",
+    "source_url": "https://www.gutenberg.org/ebooks/69",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 70,
+    "title": "What Is Man? and Other Essays",
+    "author": "Mark Twain",
+    "category": "Essay",
+    "description": "American essays",
+    "source_url": "https://www.gutenberg.org/ebooks/70",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 71,
+    "title": "On the Duty of Civil Disobedience",
+    "author": "Henry Thoreau",
+    "category": "Novel",
+    "description": "Civil disobedience",
+    "source_url": "https://www.gutenberg.org/ebooks/71",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 72,
+    "title": "Thuvia, maid of Mars",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/72",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 73,
+    "title": "The Red Badge of Courage: An Episode of the American Civil War",
+    "author": "Stephen Crane",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/73",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 75,
+    "title": "E-mail 101",
+    "author": "John Goodwin",
+    "category": "Novel",
+    "description": "Electronic mail systems",
+    "source_url": "https://www.gutenberg.org/ebooks/75",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 77,
+    "title": "The House of the Seven Gables",
+    "author": "Nathaniel Hawthorne",
+    "category": "Novel",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/77",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 78,
+    "title": "Tarzan of the Apes",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/78",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 79,
+    "title": "Terminal Compromise",
+    "author": "Winn Schwartau",
+    "category": "Novel",
+    "description": "Computer security -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/79",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 80,
+    "title": "The Online World",
+    "author": "Odd De Presno",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/80",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 81,
+    "title": "The Return of Tarzan",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/81",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 82,
+    "title": "Ivanhoe: A Romance",
+    "author": "Walter Scott",
+    "category": "History",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/82",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 83,
+    "title": "From the Earth to the moon; and, round the moon",
+    "author": "Jules Verne",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/83",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 85,
+    "title": "The Beasts of Tarzan",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/85",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 86,
+    "title": "A Connecticut Yankee in King Arthur's Court",
+    "author": "Mark Twain",
+    "category": "Novel",
+    "description": "Fantasy fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/86",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 87,
+    "title": "The 1993 CIA World Factbook",
+    "author": "United States. Central Intelligence Agency",
+    "category": "Science",
+    "description": "World politics -- Handbooks, manuals, etc.",
+    "source_url": "https://www.gutenberg.org/ebooks/87",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 89,
+    "title": "North American Free Trade Agreement, 1992 Oct. 7 Tariff Phasing Descriptions",
+    "author": "Canada",
+    "category": "Novel",
+    "description": "Canada. Treaties, etc. 1992 Oct. 7",
+    "source_url": "https://www.gutenberg.org/ebooks/89",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 90,
+    "title": "The Son of Tarzan",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/90",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 91,
+    "title": "Tom Sawyer Abroad",
+    "author": "Mark Twain",
+    "category": "Novel",
+    "description": "Adventure stories",
+    "source_url": "https://www.gutenberg.org/ebooks/91",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 92,
+    "title": "Tarzan and the Jewels of Opar",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/92",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 93,
+    "title": "Tom Sawyer, Detective",
+    "author": "Mark Twain",
+    "category": "Novel",
+    "description": "Sawyer, Tom (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/93",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 94,
+    "title": "Alexander's Bridge",
+    "author": "Willa Cather",
+    "category": "Novel",
+    "description": "Civil engineers -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/94",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 95,
+    "title": "The prisoner of Zenda",
+    "author": "Anthony Hope",
+    "category": "Novel",
+    "description": "Love stories",
+    "source_url": "https://www.gutenberg.org/ebooks/95",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 96,
+    "title": "The Monster Men",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/96",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 97,
+    "title": "Flatland: A Romance of Many Dimensions",
+    "author": "Edwin Abbott",
+    "category": "Novel",
+    "description": "Fourth dimension",
+    "source_url": "https://www.gutenberg.org/ebooks/97",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 99,
+    "title": "Collected Articles of Frederick Douglass",
+    "author": "Frederick Douglass",
+    "category": "History",
+    "description": "Douglass, Frederick, 1818-1895",
+    "source_url": "https://www.gutenberg.org/ebooks/99",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 100,
+    "title": "The Complete Works of William Shakespeare",
+    "author": "William Shakespeare",
+    "category": "Drama",
+    "description": "English drama -- Early modern and Elizabethan, 1500-1600",
+    "source_url": "https://www.gutenberg.org/ebooks/100",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 101,
+    "title": "The Hacker Crackdown: Law and Disorder on the Electronic Frontier",
+    "author": "Bruce Sterling",
+    "category": "Novel",
+    "description": "Computer crimes -- United States",
+    "source_url": "https://www.gutenberg.org/ebooks/101",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 102,
+    "title": "The Tragedy of Pudd'nhead Wilson",
+    "author": "Mark Twain",
+    "category": "Drama",
+    "description": "Impostors and imposture -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/102",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 103,
+    "title": "Around the World in Eighty Days",
+    "author": "Jules Verne",
+    "category": "Novel",
+    "description": "Adventure stories",
+    "source_url": "https://www.gutenberg.org/ebooks/103",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 104,
+    "title": "Inaugural Address of Franklin Delano Roosevelt\r\nGiven in Washington, D.C. March 4th, 1933",
+    "author": "Franklin Roosevelt",
+    "category": "Novel",
+    "description": "United States -- Politics and government -- 1933-1945",
+    "source_url": "https://www.gutenberg.org/ebooks/104",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 105,
+    "title": "Persuasion",
+    "author": "Jane Austen",
+    "category": "Novel",
+    "description": "England -- Social life and customs -- 19th century -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/105",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 106,
+    "title": "Jungle Tales of Tarzan",
+    "author": "Edgar Burroughs",
+    "category": "Novel",
+    "description": "Tarzan (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/106",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 108,
+    "title": "The Return of Sherlock Holmes",
+    "author": "Arthur Doyle",
+    "category": "Novel",
+    "description": "Holmes, Sherlock (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/108",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 109,
+    "title": "Renascence, and Other Poems",
+    "author": "Edna Millay",
+    "category": "Poetry",
+    "description": "American poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/109",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 110,
+    "title": "Tess of the d'Urbervilles: A Pure Woman",
+    "author": "Thomas Hardy",
+    "category": "Children",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/110",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 111,
+    "title": "Freckles",
+    "author": "Gene Stratton-Porter",
+    "category": "Novel",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/111",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 112,
+    "title": "Violists",
+    "author": "Richard McGowan",
+    "category": "Novel",
+    "description": "Short stories",
+    "source_url": "https://www.gutenberg.org/ebooks/112",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 113,
+    "title": "The Secret Garden",
+    "author": "Frances Burnett",
+    "category": "Children",
+    "description": "Orphans -- Juvenile fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/113",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 115,
+    "title": "United States Census Figures Back to 1630",
+    "author": "United States. Bureau of the Census",
+    "category": "Novel",
+    "description": "United States -- Population -- Statistics",
+    "source_url": "https://www.gutenberg.org/ebooks/115",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 117,
+    "title": "Symphony No. 5 in C minor Opus 67",
+    "author": "Ludwig Beethoven",
+    "category": "Novel",
+    "description": "Music",
+    "source_url": "https://www.gutenberg.org/ebooks/117",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 118,
+    "title": "Big Dummy's Guide to the Internet",
+    "author": "Electronic Frontier Foundation",
+    "category": "Novel",
+    "description": "Internet",
+    "source_url": "https://www.gutenberg.org/ebooks/118",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 119,
+    "title": "A Tramp Abroad",
+    "author": "Mark Twain",
+    "category": "Novel",
+    "description": "Humorous stories",
+    "source_url": "https://www.gutenberg.org/ebooks/119",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 121,
+    "title": "Northanger Abbey",
+    "author": "Jane Austen",
+    "category": "Novel",
+    "description": "England -- Social life and customs -- 19th century -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/121",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 122,
+    "title": "The Return of the Native",
+    "author": "Thomas Hardy",
+    "category": "Novel",
+    "description": "Adultery -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/122",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 123,
+    "title": "At the Earth's Core",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/123",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 124,
+    "title": "Deuterocanonical Books of the Bible\r\nApocrypha",
+    "author": "Anonymous",
+    "category": "Novel",
+    "description": "Bible. Apocrypha",
+    "source_url": "https://www.gutenberg.org/ebooks/124",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 125,
+    "title": "A Girl of the Limberlost",
+    "author": "Gene Stratton-Porter",
+    "category": "Novel",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/125",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 126,
+    "title": "The Poison Belt",
+    "author": "Arthur Doyle",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/126",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 128,
+    "title": "The Arabian Nights Entertainments",
+    "author": "Andrew Lang",
+    "category": "Children",
+    "description": "Fairy tales",
+    "source_url": "https://www.gutenberg.org/ebooks/128",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 130,
+    "title": "Orthodoxy",
+    "author": "G. Chesterton",
+    "category": "Novel",
+    "description": "Apologetics",
+    "source_url": "https://www.gutenberg.org/ebooks/130",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 132,
+    "title": "The Art of War",
+    "author": "active Sunzi",
+    "category": "Science",
+    "description": "Military art and science -- Early works to 1800",
+    "source_url": "https://www.gutenberg.org/ebooks/132",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 133,
+    "title": "The Damnation of Theron Ware",
+    "author": "Harold Frederic",
+    "category": "Novel",
+    "description": "Psychological fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/133",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 134,
+    "title": "Maria; Or, The Wrongs of Woman",
+    "author": "Mary Wollstonecraft",
+    "category": "Novel",
+    "description": "Autobiographical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/134",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 135,
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "category": "Novel",
+    "description": "Historical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/135",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 136,
+    "title": "A Child's Garden of Verses",
+    "author": "Robert Stevenson",
+    "category": "Poetry",
+    "description": "Children's poetry, English",
+    "source_url": "https://www.gutenberg.org/ebooks/136",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 137,
+    "title": "Sara Crewe; Or, What Happened at Miss Minchin's Boarding School",
+    "author": "Frances Burnett",
+    "category": "Children",
+    "description": "Orphans -- Juvenile fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/137",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 138,
+    "title": "George Sand: Some Aspects of Her Life and Writings",
+    "author": "René Doumic",
+    "category": "History",
+    "description": "Sand, George, 1804-1876",
+    "source_url": "https://www.gutenberg.org/ebooks/138",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 139,
+    "title": "The Lost World",
+    "author": "Arthur Doyle",
+    "category": "Novel",
+    "description": "Challenger, Professor (Fictitious character) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/139",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 140,
+    "title": "The Jungle",
+    "author": "Upton Sinclair",
+    "category": "Novel",
+    "description": "Meat industry and trade -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/140",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 141,
+    "title": "Mansfield Park",
+    "author": "Jane Austen",
+    "category": "Children",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/141",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 142,
+    "title": "The $30,000 Bequest, and Other Stories",
+    "author": "Mark Twain",
+    "category": "Novel",
+    "description": "Humorous stories, American",
+    "source_url": "https://www.gutenberg.org/ebooks/142",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 143,
+    "title": "The Mayor of Casterbridge",
+    "author": "Thomas Hardy",
+    "category": "Novel",
+    "description": "Psychological fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/143",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 144,
+    "title": "The Voyage Out",
+    "author": "Virginia Woolf",
+    "category": "Novel",
+    "description": "Young women -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/144",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 145,
+    "title": "Middlemarch",
+    "author": "George Eliot",
+    "category": "Novel",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/145",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 146,
+    "title": "A Little Princess\r\nBeing the whole story of Sara Crewe now told for the first time",
+    "author": "Frances Burnett",
+    "category": "Children",
+    "description": "Orphans -- Juvenile fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/146",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 147,
+    "title": "Common Sense",
+    "author": "Thomas Paine",
+    "category": "Science",
+    "description": "United States -- Politics and government -- 1775-1783",
+    "source_url": "https://www.gutenberg.org/ebooks/147",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 148,
+    "title": "The Autobiography of Benjamin Franklin",
+    "author": "Benjamin Franklin",
+    "category": "History",
+    "description": "Franklin, Benjamin, 1706-1790",
+    "source_url": "https://www.gutenberg.org/ebooks/148",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 149,
+    "title": "The Lost Continent",
+    "author": "Edgar Burroughs",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/149",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 150,
+    "title": "The Republic",
+    "author": "428? Plato",
+    "category": "Science",
+    "description": "Political science -- Early works to 1800",
+    "source_url": "https://www.gutenberg.org/ebooks/150",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 151,
+    "title": "The Rime of the Ancient Mariner",
+    "author": "Samuel Coleridge",
+    "category": "Poetry",
+    "description": "Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/151",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 152,
+    "title": "Wild Justice",
+    "author": "Ruth Sprague",
+    "category": "Novel",
+    "description": "Sex discrimination -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/152",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 153,
+    "title": "Jude the Obscure",
+    "author": "Thomas Hardy",
+    "category": "Children",
+    "description": "Adultery -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/153",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 154,
+    "title": "The Rise of Silas Lapham",
+    "author": "William Howells",
+    "category": "Novel",
+    "description": "Psychological fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/154",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 155,
+    "title": "The Moonstone",
+    "author": "Wilkie Collins",
+    "category": "Novel",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/155",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 156,
+    "title": "Symphony No. 5 in C minor, Opus 67",
+    "author": "Ludwig Beethoven",
+    "category": "Novel",
+    "description": "Music",
+    "source_url": "https://www.gutenberg.org/ebooks/156",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 157,
+    "title": "Daddy-Long-Legs",
+    "author": "Jean Webster",
+    "category": "Novel",
+    "description": "Orphans -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/157",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 158,
+    "title": "Emma",
+    "author": "Jane Austen",
+    "category": "Novel",
+    "description": "Humorous stories",
+    "source_url": "https://www.gutenberg.org/ebooks/158",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 159,
+    "title": "The island of Doctor Moreau",
+    "author": "H. Wells",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/159",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 160,
+    "title": "The Awakening, and Selected Short Stories",
+    "author": "Kate Chopin",
+    "category": "Novel",
+    "description": "Adultery -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/160",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 161,
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "category": "Novel",
+    "description": "England -- Social life and customs -- 19th century -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/161",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 162,
+    "title": "Take Me for a Ride: Coming of Age in a Destructive Cult",
+    "author": "Mark Laxer",
+    "category": "Novel",
+    "description": "Lenz, Frederick, 1950-",
+    "source_url": "https://www.gutenberg.org/ebooks/162",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 163,
+    "title": "Flower Fables",
+    "author": "Louisa Alcott",
+    "category": "Poetry",
+    "description": "Short stories",
+    "source_url": "https://www.gutenberg.org/ebooks/163",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 164,
+    "title": "Twenty Thousand Leagues under the Sea",
+    "author": "Jules Verne",
+    "category": "Science",
+    "description": "Science fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/164",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 165,
+    "title": "McTeague: A Story of San Francisco",
+    "author": "Frank Norris",
+    "category": "Novel",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/165",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 166,
+    "title": "Summer",
+    "author": "Edith Wharton",
+    "category": "Novel",
+    "description": "Young women -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/166",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 167,
+    "title": "American Hand Book of the Daguerreotype",
+    "author": "S. Humphrey",
+    "category": "Novel",
+    "description": "Photography",
+    "source_url": "https://www.gutenberg.org/ebooks/167",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 168,
+    "title": "The History and Practice of the Art of Photography",
+    "author": "Henry Snelling",
+    "category": "History",
+    "description": "Photography",
+    "source_url": "https://www.gutenberg.org/ebooks/168",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 169,
+    "title": "The Well at the World's End: A Tale",
+    "author": "William Morris",
+    "category": "Novel",
+    "description": "Fantasy fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/169",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 170,
+    "title": "The Haunted Hotel: A Mystery of Modern Venice",
+    "author": "Wilkie Collins",
+    "category": "Novel",
+    "description": "Venice (Italy) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/170",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 171,
+    "title": "Charlotte Temple",
+    "author": "Mrs. Rowson",
+    "category": "Children",
+    "description": "British -- New York (State) -- New York -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/171",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 172,
+    "title": "The Haunted Bookshop",
+    "author": "Christopher Morley",
+    "category": "Novel",
+    "description": "Booksellers and bookselling -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/172",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 173,
+    "title": "The Insidious Dr. Fu Manchu",
+    "author": "Sax Rohmer",
+    "category": "Novel",
+    "description": "Detective and mystery stories",
+    "source_url": "https://www.gutenberg.org/ebooks/173",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 175,
+    "title": "The Phantom of the Opera",
+    "author": "Gaston Leroux",
+    "category": "Novel",
+    "description": "Horror tales",
+    "source_url": "https://www.gutenberg.org/ebooks/175",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 176,
+    "title": "Roderick Hudson",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Man-woman relationships -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/176",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 177,
+    "title": "The American",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Psychological fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/177",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 178,
+    "title": "Confidence",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Male friendship -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/178",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 179,
+    "title": "The Europeans",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Humorous stories",
+    "source_url": "https://www.gutenberg.org/ebooks/179",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 180,
+    "title": "The 1994 CIA World Factbook",
+    "author": "United States. Central Intelligence Agency",
+    "category": "Science",
+    "description": "World politics -- Handbooks, manuals, etc.",
+    "source_url": "https://www.gutenberg.org/ebooks/180",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 181,
+    "title": "The Project Gutenberg RST Manual",
+    "author": "Marcello Perathoner",
+    "category": "Novel",
+    "description": "Electronic books",
+    "source_url": "https://www.gutenberg.org/ebooks/181",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 200,
+    "title": "The Project Gutenberg Encyclopedia, Volume 1 of 28",
+    "author": "Project Gutenberg",
+    "category": "Novel",
+    "description": "Encyclopedias and dictionaries",
+    "source_url": "https://www.gutenberg.org/ebooks/200",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 202,
+    "title": "My Bondage and My Freedom",
+    "author": "Frederick Douglass",
+    "category": "History",
+    "description": "Douglass, Frederick, 1818-1895",
+    "source_url": "https://www.gutenberg.org/ebooks/202",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 203,
+    "title": "Uncle Tom's Cabin",
+    "author": "Harriet Stowe",
+    "category": "Novel",
+    "description": "Slavery -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/203",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 204,
+    "title": "The innocence of Father Brown",
+    "author": "G. Chesterton",
+    "category": "Novel",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/204",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 207,
+    "title": "The Spell of the Yukon and Other Verses",
+    "author": "Robert Service",
+    "category": "Poetry",
+    "description": "Yukon River Valley (Yukon and Alaska) -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/207",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 208,
+    "title": "Daisy Miller: A Study",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Psychological fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/208",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 209,
+    "title": "The Turn of the Screw",
+    "author": "Henry James",
+    "category": "Children",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/209",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 210,
+    "title": "An International Episode",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Americans -- England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/210",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 211,
+    "title": "The Aspern Papers",
+    "author": "Henry James",
+    "category": "Novel",
+    "description": "Venice (Italy) -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/211",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 212,
+    "title": "A List of Factorial Math Constants",
+    "author": "Unknown",
+    "category": "Novel",
+    "description": "Mathematics",
+    "source_url": "https://www.gutenberg.org/ebooks/212",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 213,
+    "title": "The Man from Snowy River",
+    "author": "A. Paterson",
+    "category": "Poetry",
+    "description": "Frontier and pioneer life -- Australia -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/213",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 214,
+    "title": "In the Days When the World Was Wide, and Other Verses",
+    "author": "Henry Lawson",
+    "category": "Poetry",
+    "description": "Frontier and pioneer life -- Australia -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/214",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 215,
+    "title": "The call of the wild",
+    "author": "Jack London",
+    "category": "Novel",
+    "description": "Dogs -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/215",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 216,
+    "title": "The Tao Teh King, or the Tao and its Characteristics",
+    "author": "Laozi",
+    "category": "Philosophy",
+    "description": "Philosophy, Chinese",
+    "source_url": "https://www.gutenberg.org/ebooks/216",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 217,
+    "title": "Sons and Lovers",
+    "author": "D. Lawrence",
+    "category": "Novel",
+    "description": "Autobiographical fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/217",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 219,
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "category": "Novel",
+    "description": "Africa -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/219",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 220,
+    "title": "The Secret Sharer",
+    "author": "Joseph Conrad",
+    "category": "Novel",
+    "description": "Sea stories",
+    "source_url": "https://www.gutenberg.org/ebooks/220",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 222,
+    "title": "The Moon and Sixpence",
+    "author": "W. Maugham",
+    "category": "Novel",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/222",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 223,
+    "title": "The wisdom of Father Brown",
+    "author": "G. Chesterton",
+    "category": "Novel",
+    "description": "England -- Fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/223",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 224,
+    "title": "A pair of blue eyes",
+    "author": "Thomas Hardy",
+    "category": "Novel",
+    "description": "Didactic fiction",
+    "source_url": "https://www.gutenberg.org/ebooks/224",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 225,
+    "title": "At the Back of the North Wind",
+    "author": "George MacDonald",
+    "category": "Children",
+    "description": "Fairy tales",
+    "source_url": "https://www.gutenberg.org/ebooks/225",
+    "file_format": "txt"
+  },
+  {
+    "gutenberg_id": 228,
+    "title": "The Aeneid",
+    "author": "Virgil",
+    "category": "Poetry",
+    "description": "Aeneas (Legendary character) -- Poetry",
+    "source_url": "https://www.gutenberg.org/ebooks/228",
+    "file_format": "txt"
+  }
+]

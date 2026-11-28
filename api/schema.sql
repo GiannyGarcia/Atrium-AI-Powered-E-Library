@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS books (
     language TEXT NOT NULL DEFAULT 'English',
     description TEXT NOT NULL DEFAULT '',
     source_url TEXT,
-    file_format TEXT
+    file_format TEXT,
+    gutenberg_id INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS favorites (

@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 import db
@@ -12,7 +13,7 @@ AGENT_PLAN = {
     "embedded": True,
     "model": "Gemini",
     "host": "backend-only",
-    "rule": "The agent searches the real catalog, then calls a second tool before it answers. It asks the reader to confirm before saving a book.",
+    "rule": "It searches this shelf, opens the book, and asks before it saves.",
     "tools": [
         {"name": "search_books", "purpose": "Find books by title, author, or category."},
         {"name": "get_book", "purpose": "Open one catalog record."},
@@ -32,6 +33,27 @@ class RegisterBody(BaseModel):
 class LoginBody(BaseModel):
     email: str
     password: str
+
+
+class BookBody(BaseModel):
+    title: str
+    author: str
+    category: str
+    description: str = ""
+    published_year: int | None = None
+
+
+class BookIdBody(BaseModel):
+    book_id: int
+
+
+class AgentSearchBody(BaseModel):
+    query: str = ""
+
+
+class AgentSaveBody(BaseModel):
+    book_id: int
+    confirmed: bool = False
 
 
 @asynccontextmanager
@@ -151,11 +173,158 @@ def catalog_summary(authorization: str | None = Header(default=None)):
     return {
         "book_count": db.book_count(),
         "target": 200,
-        "status": "The shared catalog is ready. Phase 2 loads 200 public-domain books.",
+        "status": "The shelf is loaded.",
     }
+
+
+@app.get("/api/books")
+def books(q: str = "", category: str = "", authorization: str | None = Header(default=None)):
+    require_session(authorization)
+    return {"books": db.search_books(q, category), "categories": db.categories()}
+
+
+@app.get("/api/books/{book_id}")
+def book_detail(book_id: int, authorization: str | None = Header(default=None)):
+    require_session(authorization)
+    book = db.get_book(book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return book
+
+
+@app.get("/api/books/{book_id}/file")
+def book_file(book_id: int, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    book, result = db.record_download(session, book_id)
+    if result == "missing":
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    if result == "limit":
+        scope = "visit" if session["kind"] == "guest" else "account"
+        raise HTTPException(status_code=403, detail=f"The download limit for this {scope} has been reached.")
+    name = "".join(ch if ch.isalnum() else "-" for ch in book["title"]).strip("-") or "book"
+    return Response(
+        content=db.book_file(book),
+        media_type="text/plain; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{name[:80]}.txt"'},
+    )
+
+
+def require_member(session: dict) -> None:
+    if session["kind"] != "member":
+        raise HTTPException(status_code=403, detail="Create an account to keep books.")
+
+
+def require_admin(session: dict) -> None:
+    if session.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Librarian access only.")
+
+
+def clean_book(body: BookBody) -> tuple[str, str, str, str, int | None]:
+    title = body.title.strip()
+    author = body.author.strip()
+    category = body.category.strip()
+    description = body.description.strip()
+    if len(title) < 2 or len(author) < 2 or len(category) < 2:
+        raise HTTPException(status_code=422, detail="Enter a title, author, and category.")
+    return title, author, category, description, body.published_year
+
+
+@app.get("/api/library")
+def library(authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    return {"books": db.list_saved(session, "library_items")}
+
+
+@app.post("/api/library")
+def save_library(body: BookIdBody, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_member(session)
+    result = db.save_item(session, "library_items", body.book_id)
+    if result == "missing":
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return {"ok": True}
+
+
+@app.delete("/api/library/{book_id}")
+def remove_library(book_id: int, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_member(session)
+    db.remove_item(session, "library_items", book_id)
+    return {"ok": True}
+
+
+@app.get("/api/favorites")
+def favorites(authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    return {"books": db.list_saved(session, "favorites")}
+
+
+@app.post("/api/favorites")
+def save_favorite(body: BookIdBody, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_member(session)
+    result = db.save_item(session, "favorites", body.book_id)
+    if result == "missing":
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return {"ok": True}
+
+
+@app.delete("/api/favorites/{book_id}")
+def remove_favorite(book_id: int, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_member(session)
+    db.remove_item(session, "favorites", book_id)
+    return {"ok": True}
+
+
+@app.post("/api/admin/books", status_code=201)
+def create_book(body: BookBody, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_admin(session)
+    title, author, category, description, year = clean_book(body)
+    return db.add_book(title, author, category, description, year)
+
+
+@app.put("/api/admin/books/{book_id}")
+def edit_book(book_id: int, body: BookBody, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_admin(session)
+    title, author, category, description, year = clean_book(body)
+    book = db.update_book(book_id, title, author, category, description, year)
+    if book is None:
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return book
 
 
 @app.get("/api/agent/plan")
 def agent_plan(authorization: str | None = Header(default=None)):
     require_session(authorization)
     return AGENT_PLAN
+
+
+@app.post("/api/agent/search")
+def agent_search(body: AgentSearchBody, authorization: str | None = Header(default=None)):
+    require_session(authorization)
+    found = db.search_books(body.query, limit=8)
+    return {"books": found}
+
+
+@app.post("/api/agent/book")
+def agent_book(body: BookIdBody, authorization: str | None = Header(default=None)):
+    require_session(authorization)
+    book = db.get_book(body.book_id)
+    if book is None:
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return book
+
+
+@app.post("/api/agent/save")
+def agent_save(body: AgentSaveBody, authorization: str | None = Header(default=None)):
+    _token, session = require_session(authorization)
+    require_member(session)
+    if not body.confirmed:
+        raise HTTPException(status_code=409, detail="Confirm before saving this book.")
+    result = db.save_item(session, "library_items", body.book_id, source="agent")
+    if result == "missing":
+        raise HTTPException(status_code=404, detail="That book is not on the shelf.")
+    return {"ok": True}
