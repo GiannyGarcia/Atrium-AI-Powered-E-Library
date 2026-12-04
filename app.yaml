@@ -2,6 +2,30 @@ kind: wasmer.io/App.v0
 name: atrium
 owner: giannygarcia
 package: .
+locality:
+  regions:
+  - fr-roub1
 capabilities:
   database:
     engine: postgres
+app_id: da_n73IatAU1aLB
+annotations:
+  anybuild.run/config:
+    asgi_application: app:app
+    commands:
+      start: uvicorn app:app --host 0.0.0.0 --port $PORT
+    name: out
+    python_cross_platform: wasix_wasm32
+    python_extra_index_url: https://python-registry.wasix.org/simple
+    python_framework: fastapi
+    python_install_inputs:
+    - requirements.txt
+    python_main_file: app.py
+    python_server: uvicorn
+    services:
+    - engine: postgres
+      name: database
+  anybuild.run/provider: python
+  anybuild.run/version: 0.34.0
+  wasmer.io/version: 7.5.0
+enableDatabase: true

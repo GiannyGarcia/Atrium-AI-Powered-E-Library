@@ -361,11 +361,11 @@ def shelf_record() -> dict:
         downloads = conn.execute("SELECT COUNT(*) AS n FROM downloads").fetchone()["n"]
         rows = conn.execute(
             """
-            SELECT books.title, books.author, COUNT(downloads.id) AS downloads
+            SELECT books.title, books.author, COUNT(downloads.id) AS taken
             FROM downloads
             JOIN books ON books.id = downloads.book_id
-            GROUP BY downloads.book_id
-            ORDER BY downloads DESC, books.title COLLATE NOCASE
+            GROUP BY books.id, books.title, books.author
+            ORDER BY taken DESC, books.title COLLATE NOCASE
             LIMIT 5
             """
         ).fetchall()
@@ -375,7 +375,7 @@ def shelf_record() -> dict:
         "guest_visits": guests,
         "downloads": downloads,
         "top_books": [
-            {"title": row["title"], "author": row["author"], "downloads": row["downloads"]}
+            {"title": row["title"], "author": row["author"], "downloads": row["taken"]}
             for row in rows
         ],
     }

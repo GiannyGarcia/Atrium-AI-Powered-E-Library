@@ -328,6 +328,7 @@ def build():
     base.para(doc, "docker compose up --build", font="Consolas", size=11)
     base.para(doc, "Wasmer, after signing in:")
     base.para(doc, "wasmer deploy", font="Consolas", size=11)
+    base.para(doc, "The published website is https://atrium.wasmer.app. The phone uses that same address.")
 
     base.heading(doc, "7. Documentation Screenshots")
     base.para(doc, "These screens are from the working website and from the Android app.")
@@ -451,10 +452,11 @@ def build():
         doc,
         [
             "GitHub: https://github.com/GiannyGarcia/Atrium-AI-Powered-E-Library",
+            "Website: https://atrium.wasmer.app",
             "Website on this computer: http://127.0.0.1:8000",
             "Website during development: http://localhost:5173",
-            "API health check: http://127.0.0.1:8000/api/health",
-            "Wasmer app name: atrium. Publish with wasmer deploy after signing in.",
+            "API health check: https://atrium.wasmer.app/api/health",
+            "Wasmer app: https://wasmer.io/apps/giannygarcia/atrium",
             "Install file: Atrium-Phase3.apk",
             "Member demonstration account: reader@atrium.library / Atrium2026",
             "Admin demonstration account: librarian@atrium.library / Atrium2026",

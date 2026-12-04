@@ -37,7 +37,13 @@ class TokenStore(context: Context) {
 
     fun token(): String? = prefs.getString("token", null)?.takeIf { it.isNotBlank() }
 
-    fun server(): String = prefs.getString("server", "http://10.0.2.2:8000") ?: "http://10.0.2.2:8000"
+    fun server(): String {
+        val saved = prefs.getString("server", null)?.trim()?.trimEnd('/')
+        if (saved.isNullOrBlank() || saved.startsWith("http://10.0.2.2") || saved.startsWith("http://127.0.0.1")) {
+            return "https://atrium.wasmer.app"
+        }
+        return saved
+    }
 
     fun save(token: String?, server: String) {
         prefs.edit().putString("token", token).putString("server", server.trim().trimEnd('/')).apply()
@@ -114,7 +120,7 @@ class ApiClient(private val store: TokenStore) {
     fun download(id: Int): ByteArray {
         val connection = (URL(store.server() + "/api/books/$id/file").openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
-            connectTimeout = 8000
+            connectTimeout = 20000
             readTimeout = 30000
             setRequestProperty("Authorization", "Bearer ${store.token().orEmpty()}")
         }
@@ -157,10 +163,10 @@ class ApiClient(private val store: TokenStore) {
     private fun post(path: String, body: JSONObject?, auth: Boolean): JSONObject =
         request("POST", path, body, auth)
 
-    private fun request(method: String, path: String, body: JSONObject?, auth: Boolean, timeout: Int = 8000): JSONObject {
+    private fun request(method: String, path: String, body: JSONObject?, auth: Boolean, timeout: Int = 20000): JSONObject {
         val connection = (URL(store.server() + path).openConnection() as HttpURLConnection).apply {
             requestMethod = method
-            connectTimeout = 8000
+            connectTimeout = 20000
             readTimeout = timeout
             setRequestProperty("Accept", "application/json")
             if (auth) setRequestProperty("Authorization", "Bearer ${store.token().orEmpty()}")
