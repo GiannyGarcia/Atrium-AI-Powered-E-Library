@@ -288,46 +288,47 @@ function BookGroup({ label, books }) {
 }
 
 function Assistant({ plan, guest }) {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
-  const [opened, setOpened] = useState(null);
-  const [confirming, setConfirming] = useState(false);
+  const [message, setMessage] = useState("");
+  const [turns, setTurns] = useState([]);
+  const [books, setBooks] = useState([]);
+  const [pending, setPending] = useState(null);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  async function search(event) {
+  async function ask(event) {
     event.preventDefault();
+    const text = message.trim();
+    if (!text || busy) return;
     setError("");
     setNotice("");
-    setOpened(null);
-    setConfirming(false);
+    setPending(null);
+    setBusy(true);
     try {
-      const data = await api("/api/agent/search", { method: "POST", body: JSON.stringify({ query }) });
-      setResults(data.books);
+      const data = await api("/api/agent/ask", {
+        method: "POST",
+        body: JSON.stringify({ message: text, history: turns }),
+      });
+      setTurns((current) => [...current, { role: "user", text }, { role: "assistant", text: data.reply }]);
+      setBooks(data.books || []);
+      setPending(data.pending_save || null);
+      setMessage("");
     } catch (err) {
       setError(err.message);
-    }
-  }
-
-  async function openBook(book) {
-    setError("");
-    try {
-      setConfirming(false);
-      setOpened(await api("/api/agent/book", { method: "POST", body: JSON.stringify({ book_id: book.id }) }));
-    } catch (err) {
-      setError(err.message);
+    } finally {
+      setBusy(false);
     }
   }
 
   async function save() {
-    if (!opened) return;
+    if (!pending) return;
     setError("");
     try {
       await api("/api/agent/save", {
         method: "POST",
-        body: JSON.stringify({ book_id: opened.id, confirmed: true }),
+        body: JSON.stringify({ book_id: pending.id, confirmed: true }),
       });
-      setConfirming(false);
+      setPending(null);
       setNotice("Saved to your library.");
     } catch (err) {
       setError(err.message);
@@ -339,40 +340,35 @@ function Assistant({ plan, guest }) {
       <p className="kicker">Assistant</p>
       <h2>The librarian stays in the room.</h2>
       <p className="whisper wide">{plan?.rule}</p>
-      <form className="filters" onSubmit={search}>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ask the shelf for a title or author" />
-        <button className="primary slim" type="submit">Search the shelf</button>
+      <div className="thread">
+        {turns.map((turn, index) => (
+          <p key={index} className={turn.role === "user" ? "turn mine" : "turn"}>
+            {turn.text}
+          </p>
+        ))}
+      </div>
+      <form className="filters" onSubmit={ask}>
+        <input value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Ask about a book on this shelf" />
+        <button className="primary slim" type="submit" disabled={busy}>{busy ? "Checking the shelf" : "Ask"}</button>
       </form>
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
       <ul className="books">
-        {results.map((book) => (
+        {books.map((book) => (
           <li key={book.id}>
-            <button type="button" onClick={() => openBook(book)}>
-              <strong>{book.title}</strong>
-              <span>{book.author}</span>
-            </button>
+            <strong>{book.title}</strong>
+            <span>{book.author}</span>
           </li>
         ))}
       </ul>
-      {opened && (
-        <article className="detail">
-          <h3>{opened.title}</h3>
-          <p>{opened.author}</p>
-          <p className="whisper">{opened.description}</p>
-          {!guest && !confirming && (
-            <button className="primary slim" type="button" onClick={() => setConfirming(true)}>Save to my library</button>
-          )}
-          {!guest && confirming && (
-            <div className="confirm">
-              <p>Save this book to your library?</p>
-              <div className="actions">
-                <button className="primary slim" type="button" onClick={save}>Yes, save it</button>
-                <button className="secondary slim" type="button" onClick={() => setConfirming(false)}>Not now</button>
-              </div>
-            </div>
-          )}
-        </article>
+      {!guest && pending && (
+        <div className="confirm">
+          <p>Save {pending.title} to your library?</p>
+          <div className="actions">
+            <button className="primary slim" type="button" onClick={save}>Yes, save it</button>
+            <button className="secondary slim" type="button" onClick={() => setPending(null)}>Not now</button>
+          </div>
+        </div>
       )}
     </div>
   );
@@ -386,11 +382,13 @@ function Desk({ onChanged }) {
   const [finder, setFinder] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [record, setRecord] = useState(null);
   const shown = books.filter((book) => `${book.title} ${book.author}`.toLowerCase().includes(finder.trim().toLowerCase())).slice(0, 8);
 
   async function load() {
-    const data = await api("/api/books?q=");
+    const [data, stats] = await Promise.all([api("/api/books?q="), api("/api/admin/stats")]);
     setBooks(data.books);
+    setRecord(stats);
   }
 
   useEffect(() => {
@@ -433,6 +431,23 @@ function Desk({ onChanged }) {
     <div className="poster">
       <p className="kicker">Librarian desk</p>
       <h2>{editing ? "Correct a book." : "Add a book."}</h2>
+      {record && (
+        <div className="record">
+          <div><strong>{record.books}</strong><span>books</span></div>
+          <div><strong>{record.members}</strong><span>members</span></div>
+          <div><strong>{record.downloads}</strong><span>downloads</span></div>
+          <div className="wide">
+            <span>Most taken</span>
+            {record.top_books.length ? (
+              <ul>
+                {record.top_books.map((book) => (
+                  <li key={book.title}>{book.title} · {book.downloads}</li>
+                ))}
+              </ul>
+            ) : <p>No downloads yet.</p>}
+          </div>
+        </div>
+      )}
       <form className="desk" onSubmit={submit}>
         <input value={form.title} onChange={(event) => update("title", event.target.value)} placeholder="Title" required />
         <input value={form.author} onChange={(event) => update("author", event.target.value)} placeholder="Author" required />

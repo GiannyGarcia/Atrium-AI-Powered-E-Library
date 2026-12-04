@@ -25,7 +25,93 @@ def iso(value: datetime) -> str:
     return value.isoformat()
 
 
-def connect() -> sqlite3.Connection:
+def postgres_enabled() -> bool:
+    return bool(os.environ.get("DB_HOST"))
+
+
+class PgResult:
+    def __init__(self, rows, lastrowid=None):
+        self._rows = list(rows or [])
+        self.lastrowid = lastrowid
+
+    def fetchone(self):
+        if not self._rows:
+            return None
+        return self._rows.pop(0)
+
+    def fetchall(self):
+        rows = self._rows
+        self._rows = []
+        return rows
+
+
+class PgConn:
+    def __init__(self, raw):
+        self.raw = raw
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type is None:
+            self.raw.commit()
+        else:
+            self.raw.rollback()
+        self.raw.close()
+
+    def _sql(self, sql: str, with_id: bool) -> str:
+        text = " ".join(sql.split())
+        text = text.replace("?", "%s")
+        while " COLLATE NOCASE" in text.upper():
+            start = text.upper().find(" COLLATE NOCASE")
+            text = text[:start] + text[start + len(" COLLATE NOCASE"):]
+        upper = text.upper()
+        if upper.startswith("INSERT OR IGNORE"):
+            text = "INSERT" + text[len("INSERT OR IGNORE"):]
+            text = text.rstrip(";") + " ON CONFLICT DO NOTHING"
+            upper = text.upper()
+        if with_id and upper.startswith("INSERT") and "RETURNING" not in upper:
+            if any(name in upper for name in ("INTO USERS", "INTO GUEST_SESSIONS", "INTO BOOKS", "INTO DOWNLOADS")):
+                text = text.rstrip(";") + " RETURNING id"
+        return text
+
+    def execute(self, sql: str, args=()):
+        statement = self._sql(sql, with_id=True)
+        cur = self.raw.cursor()
+        cur.execute(statement, args)
+        rows = cur.fetchall() if cur.description else []
+        lastrowid = rows[0]["id"] if rows and "id" in rows[0] and "RETURNING" in statement.upper() else None
+        cur.close()
+        return PgResult(rows, lastrowid)
+
+    def executemany(self, sql: str, seq):
+        statement = self._sql(sql, with_id=False)
+        cur = self.raw.cursor()
+        cur.executemany(statement, list(seq))
+        cur.close()
+        return PgResult([])
+
+    def executescript(self, script: str):
+        for statement in script.split(";"):
+            if statement.strip():
+                self.execute(statement)
+
+
+def connect():
+    if postgres_enabled():
+        import psycopg
+        from psycopg.rows import dict_row
+
+        raw = psycopg.connect(
+            host=os.environ["DB_HOST"],
+            port=os.environ.get("DB_PORT", "5432"),
+            dbname=os.environ["DB_NAME"],
+            user=os.environ["DB_USERNAME"],
+            password=os.environ["DB_PASSWORD"],
+            sslmode="require",
+            row_factory=dict_row,
+        )
+        return PgConn(raw)
     path = Path(db_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
@@ -50,7 +136,8 @@ def verify_password(password: str, stored: str) -> bool:
 
 def init_db() -> None:
     with connect() as conn:
-        conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+        schema = ROOT / "schema_pg.sql" if postgres_enabled() else SCHEMA
+        conn.executescript(schema.read_text(encoding="utf-8"))
         ensure_user(conn, "Demo Reader", "reader@atrium.library", "Atrium2026", "member")
         ensure_user(conn, "Demo Librarian", "librarian@atrium.library", "Atrium2026", "admin")
         seed_books(conn)
@@ -152,10 +239,11 @@ def book_count() -> int:
     return int(row["total"])
 
 
-def seed_books(conn: sqlite3.Connection) -> None:
-    columns = {row[1] for row in conn.execute("PRAGMA table_info(books)")}
-    if "gutenberg_id" not in columns:
-        conn.execute("ALTER TABLE books ADD COLUMN gutenberg_id INTEGER")
+def seed_books(conn) -> None:
+    if not postgres_enabled():
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(books)")}
+        if "gutenberg_id" not in columns:
+            conn.execute("ALTER TABLE books ADD COLUMN gutenberg_id INTEGER")
     existing = conn.execute("SELECT COUNT(*) AS total FROM books").fetchone()
     if int(existing["total"]):
         return
@@ -183,6 +271,7 @@ def book_row(row: sqlite3.Row) -> dict:
         "description": row["description"],
         "source_url": row["source_url"],
         "file_format": row["file_format"],
+        "gutenberg_id": row["gutenberg_id"],
     }
 
 
@@ -219,10 +308,10 @@ def get_book(book_id: int) -> dict | None:
     return book_row(row) if row else None
 
 
-def book_file(book: dict) -> bytes:
+def book_card(book: dict) -> str:
     year = f" ({book['published_year']})" if book.get("published_year") else ""
     source = book.get("source_url") or ""
-    text = (
+    return (
         f"{book['title']}\n"
         f"{book['author']}{year}\n"
         f"{book['category']}\n\n"
@@ -230,7 +319,66 @@ def book_file(book: dict) -> bytes:
         "This is a public-domain book in the Atrium catalog.\n"
         f"{source}\n"
     )
-    return text.encode("utf-8")
+
+
+def text_path(book: dict) -> Path | None:
+    gutenberg_id = book.get("gutenberg_id")
+    if not gutenberg_id:
+        return None
+    return ROOT / "texts" / f"{int(gutenberg_id)}.txt"
+
+
+def book_excerpt(book: dict, limit: int = 900) -> str:
+    path = text_path(book)
+    if path is None or not path.is_file() or path.stat().st_size < 400:
+        return ""
+    raw = path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return raw.decode("utf-8", errors="replace")[:limit]
+
+
+def book_file(book: dict) -> bytes:
+    card = book_card(book).encode("utf-8")
+    path = text_path(book)
+    if path is not None and not os.environ.get("PYTEST_CURRENT_TEST"):
+        if not path.is_file() or path.stat().st_size < 400:
+            import fetch_texts
+            fetch_texts.fetch_one(int(book["gutenberg_id"]))
+    if path is None or not path.is_file() or path.stat().st_size < 400:
+        return card
+    raw = path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return card + b"\n" + raw
+
+
+def shelf_record() -> dict:
+    with connect() as conn:
+        books = conn.execute("SELECT COUNT(*) AS n FROM books").fetchone()["n"]
+        members = conn.execute("SELECT COUNT(*) AS n FROM users WHERE role = 'member'").fetchone()["n"]
+        guests = conn.execute("SELECT COUNT(*) AS n FROM guest_sessions").fetchone()["n"]
+        downloads = conn.execute("SELECT COUNT(*) AS n FROM downloads").fetchone()["n"]
+        rows = conn.execute(
+            """
+            SELECT books.title, books.author, COUNT(downloads.id) AS downloads
+            FROM downloads
+            JOIN books ON books.id = downloads.book_id
+            GROUP BY downloads.book_id
+            ORDER BY downloads DESC, books.title COLLATE NOCASE
+            LIMIT 5
+            """
+        ).fetchall()
+    return {
+        "books": books,
+        "members": members,
+        "guest_visits": guests,
+        "downloads": downloads,
+        "top_books": [
+            {"title": row["title"], "author": row["author"], "downloads": row["downloads"]}
+            for row in rows
+        ],
+    }
 
 
 def record_download(session: dict, book_id: int) -> tuple[dict | None, str]:

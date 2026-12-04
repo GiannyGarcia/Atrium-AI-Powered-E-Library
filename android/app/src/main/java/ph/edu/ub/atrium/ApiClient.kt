@@ -106,11 +106,16 @@ class ApiClient(private val store: TokenStore) {
         post("/api/agent/save", JSONObject().put("book_id", id).put("confirmed", true), auth = true)
     }
 
+    fun agentAsk(message: String, history: JSONArray): JSONObject {
+        val body = JSONObject().put("message", message).put("history", history)
+        return request("POST", "/api/agent/ask", body, auth = true, timeout = 40000)
+    }
+
     fun download(id: Int): ByteArray {
         val connection = (URL(store.server() + "/api/books/$id/file").openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 8000
-            readTimeout = 8000
+            readTimeout = 30000
             setRequestProperty("Authorization", "Bearer ${store.token().orEmpty()}")
         }
         try {
@@ -152,11 +157,11 @@ class ApiClient(private val store: TokenStore) {
     private fun post(path: String, body: JSONObject?, auth: Boolean): JSONObject =
         request("POST", path, body, auth)
 
-    private fun request(method: String, path: String, body: JSONObject?, auth: Boolean): JSONObject {
+    private fun request(method: String, path: String, body: JSONObject?, auth: Boolean, timeout: Int = 8000): JSONObject {
         val connection = (URL(store.server() + path).openConnection() as HttpURLConnection).apply {
             requestMethod = method
             connectTimeout = 8000
-            readTimeout = 8000
+            readTimeout = timeout
             setRequestProperty("Accept", "application/json")
             if (auth) setRequestProperty("Authorization", "Bearer ${store.token().orEmpty()}")
             if (body != null) {

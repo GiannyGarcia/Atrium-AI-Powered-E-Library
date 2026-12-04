@@ -59,6 +59,8 @@ import ph.edu.ub.atrium.Book
 import ph.edu.ub.atrium.CatalogSummary
 import ph.edu.ub.atrium.Session
 import ph.edu.ub.atrium.TokenStore
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 
 private enum class Gate { Loading, Login, Register, App }
@@ -505,58 +507,83 @@ private fun LibraryPage(api: ApiClient, guest: Boolean, onCreateAccount: () -> U
 @Composable
 private fun AssistantPage(api: ApiClient, plan: AgentPlan?, guest: Boolean) {
     val scope = rememberCoroutineScope()
-    var query by remember { mutableStateOf("") }
-    var results by remember { mutableStateOf<List<Book>>(emptyList()) }
-    var opened by remember { mutableStateOf<Book?>(null) }
-    var confirm by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf("") }
+    var turns by remember { mutableStateOf(listOf<Pair<Boolean, String>>()) }
+    var books by remember { mutableStateOf<List<Book>>(emptyList()) }
+    var pending by remember { mutableStateOf<Book?>(null) }
     var notice by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
 
     Kicker("Assistant")
     Headline("The librarian stays in the room.")
     Body(plan?.rule ?: "The assistant searches this shelf, then asks before it saves.")
-    LineField("Title or author", query, { query = it })
-    PillButton("Search the shelf", filled = true, modifier = Modifier.padding(top = 12.dp)) {
+    turns.forEach { (mine, text) ->
+        Text(
+            text,
+            fontFamily = Sora,
+            fontWeight = if (mine) FontWeight.SemiBold else FontWeight.Normal,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+            color = if (mine) Ink else Muted,
+            modifier = Modifier.padding(top = 10.dp),
+        )
+    }
+    LineField("Ask about a book", message, { message = it })
+    PillButton(if (busy) "Checking the shelf" else "Ask", filled = true, modifier = Modifier.padding(top = 12.dp)) {
+        val text = message.trim()
+        if (text.isEmpty() || busy) return@PillButton
         scope.launch {
+            busy = true
+            notice = ""
             try {
-                results = withContext(Dispatchers.IO) { api.agentSearch(query) }
-                opened = null
-                notice = ""
+                val history = JSONArray()
+                turns.forEach { (mine, line) ->
+                    history.put(JSONObject().put("role", if (mine) "user" else "assistant").put("text", line))
+                }
+                val reply = withContext(Dispatchers.IO) { api.agentAsk(text, history) }
+                val answer = reply.optString("reply")
+                turns = turns + (true to text) + (false to answer)
+                val found = reply.optJSONArray("books")
+                books = if (found == null) emptyList() else List(found.length()) { index ->
+                    val book = found.getJSONObject(index)
+                    Book(
+                        id = book.getInt("id"),
+                        title = book.getString("title"),
+                        author = book.optString("author"),
+                        category = book.optString("category"),
+                        description = book.optString("description"),
+                    )
+                }
+                val save = reply.optJSONObject("pending_save")
+                pending = if (save == null || save.length() == 0) null else Book(
+                    id = save.getInt("id"),
+                    title = save.getString("title"),
+                    author = save.optString("author"),
+                    category = save.optString("category"),
+                    description = save.optString("description"),
+                )
+                message = ""
             } catch (failure: ApiException) {
-                notice = failure.message ?: "Search failed."
+                notice = failure.message ?: "The assistant could not answer."
+            } finally {
+                busy = false
             }
         }
     }
     if (notice.isNotBlank()) Body(notice)
-    results.forEach { book ->
-        BookRow(book) {
+    books.forEach { book -> BookRow(book) {} }
+    if (!guest && pending != null) {
+        Body("Save ${pending?.title} to your library?")
+        PillButton("Not now", filled = false, modifier = Modifier.padding(top = 8.dp)) { pending = null }
+        PillButton("Yes, save it", filled = true, modifier = Modifier.padding(top = 8.dp)) {
+            val book = pending ?: return@PillButton
             scope.launch {
                 try {
-                    opened = withContext(Dispatchers.IO) { api.agentOpen(book.id) }
-                    confirm = false
+                    withContext(Dispatchers.IO) { api.agentSave(book.id) }
+                    notice = "Saved to your library."
+                    pending = null
                 } catch (failure: ApiException) {
-                    notice = failure.message ?: "Could not open that book."
-                }
-            }
-        }
-    }
-    opened?.let { book ->
-        Headline(book.title)
-        Body("${book.author}. ${book.description}")
-        if (!guest && !confirm) {
-            PillButton("Save to my library", filled = true, modifier = Modifier.padding(top = 8.dp)) { confirm = true }
-        }
-        if (confirm) {
-            Body("Save this book to your library?")
-            PillButton("Not now", filled = false, modifier = Modifier.padding(top = 8.dp)) { confirm = false }
-            PillButton("Yes, save it", filled = true, modifier = Modifier.padding(top = 8.dp)) {
-                scope.launch {
-                    try {
-                        withContext(Dispatchers.IO) { api.agentSave(book.id) }
-                        notice = "Saved to your library."
-                        confirm = false
-                    } catch (failure: ApiException) {
-                        notice = failure.message ?: "Could not save that book."
-                    }
+                    notice = failure.message ?: "Could not save that book."
                 }
             }
         }

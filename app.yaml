@@ -1,0 +1,7 @@
+kind: wasmer.io/App.v0
+name: atrium
+owner: giannygarcia
+package: .
+capabilities:
+  database:
+    engine: postgres
